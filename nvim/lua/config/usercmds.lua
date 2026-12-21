@@ -95,6 +95,13 @@ function M.setup()
 			dap_marker_id = vim.fn.matchadd("DapUiLocalMarker", [[\%]] .. line_num .. [[l]])
 		end
 	end, {})
+
+	vim.api.nvim_create_user_command("Testcf", function()
+		vim.cmd.cfile(".logs/test_formatted_ql.txt")
+		vim.notify("Last testrun result send to quickfix", "Info", {})
+		end,
+		{}
+	)
 end
 
 return M

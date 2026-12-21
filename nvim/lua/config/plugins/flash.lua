@@ -13,6 +13,12 @@ function M.setup()
 				enabled = false,
 			},
 		},
+		actions = {
+		  ["<Space>"] = function(state) 
+			 state:jump()
+			return false
+		end,
+		},
 	})
 
 	vim.keymap.set({ "n", "x", "o" }, "s", function()

@@ -77,6 +77,7 @@ function M.setup()
     })
 
    vim.keymap.set ("n", "g", vim.lsp.buf.definition)
+   vim.keymap.set ("n", "<C-d>", vim.lsp.buf.definition)
 end
 
 return M

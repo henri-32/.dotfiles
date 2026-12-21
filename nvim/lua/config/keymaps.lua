@@ -180,8 +180,11 @@ function M.setup()
 	vim.keymap.set("n", "<leader>ll", function()
 		require("quicker").toggle({ loclist = true })
 	end)
-	vim.keymap.set("n", "<C-u>", "<cmd>lnext<CR>")
-	vim.keymap.set("n", "<C-i>", "<cmd>lprev<CR>")
+
+    -- ========= DAP =======================
+    vim.keymap.set({"n", "i", "t"}, "<C-i>", function() require("dap").step_into() vim.cmd("normal! zz") end)
+	vim.keymap.set({"n", "i", "t"}, "<C-n>", function() require("dap").step_over() vim.cmd("normal! zz") end)
+
 
 	-- ========= EDITOR NAVIGATION =========
 	vim.keymap.set("n", "<leader>o", "<C-o>", { desc = "Jump back in jumplist" })
@@ -218,6 +221,7 @@ function M.setup()
 	vim.keymap.set("n", "<leader>w", function()
 		vim.cmd("w")
 	end)
+
 end
 
 return M

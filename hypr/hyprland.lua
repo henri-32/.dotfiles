@@ -100,29 +100,7 @@ hl.bind(
 -- MAUSTASTEN
 ----------------
 
-hl.bind(
-    "mouse:276",
-    hl.dsp.exec_cmd(
-        "/home/henri-32/projects/dotfiles/hypr/"
-        .. "toggle-big-monitor-maximize.sh"
-    ),
-    {
-        mouse = true,
-        click = true,
-    }
-)
 
-hl.bind(
-    "mouse:275",
-    hl.dsp.window.fullscreen({
-        mode = "fullscreen",
-        action = "toggle",
-    }),
-    {
-        mouse = true,
-        click = true,
-    }
-)
 
 
 ----------------

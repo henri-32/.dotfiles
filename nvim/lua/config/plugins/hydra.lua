@@ -7,9 +7,9 @@ function M.setup()
 	vim.api.nvim_set_hl(0, "HydraBorder", { link = "FloatBorder" })
 
 
-	-- ------------------------------------------------------------------
-	-- Bookmark Hydra
-	-- ------------------------------------------------------------------
+	-- ==============================================================
+	-- ====================== BOOKMARKS =========================
+	-- ==============================================================
 
 	Hydra({
 		name = "bookmarks",
@@ -28,29 +28,31 @@ function M.setup()
 		hint = [[
   ^ ^  Bookmarks
   ^
-  _m_: Mark           _d_: Add Description
-  _n_: Go to Next     _p_: Go to Previous
-  _l_: Bookmark List  _t_: Bookmark Tree
-  _c_: Bookmark Commands
+  _m_: Mark              _d_: Add Description
+  _n_: Go to Next        _p_: Go to Previous
+  _l_: Bookmark List     _t_: Bookmark Tree
+  _c_: Bookmark Commands _g_: BookmarkGrep
   ^
 ]],
 
 		heads = {
-			{ "m",     "<cmd>BookmarksMark<cr>",     { exit = true, silent = true } },
-			{ "d",     "<cmd>BookmarksDesc<cr>",     { exit = true, silent = true } },
-			{ "n",     "<cmd>BookmarksGotoNext<cr>", { exit = true, silent = true } },
-			{ "p",     "<cmd>BookmarksGotoPrev<cr>", { exit = true, silent = true } },
-			{ "l",     "<cmd>BookmarksLists<cr>",    { exit = true, silent = true } },
-			{ "t",     "<cmd>BookmarksTree<cr>",     { exit = true, silent = true } },
-			{ "c",     "<cmd>BookmarksCommands<cr>", { exit = true, silent = true } },
-			{ "<Esc>", nil,                          { exit = true, nowait = true } },
-		},
+			{ "m", "<cmd>BookmarksMark<cr>",     { exit = true, silent = true } },
+			{ "d", "<cmd>BookmarksDesc<cr>",     { exit = true, silent = true } },
+			{ "n", "<cmd>BookmarksGotoNext<cr>", { exit = true, silent = true } },
+			{ "p", "<cmd>BookmarksGotoPrev<cr>", { exit = true, silent = true } },
+			{ "l", "<cmd>BookmarksLists<cr>",    { exit = true, silent = true } },
+			{ "t", "<cmd>BookmarksTree<cr>",     { exit = true, silent = true } },
+			{ "c", "<cmd>BookmarksCommands<cr>", { exit = true, silent = true } },
+			{ "g", "<cmd>BookmarksGrep<cr>",     { exit = true, silent = true } },
+			{ "b", require("config.plugins.bookmarks").unnamed_bookmark, { exit_before = true, silent = true },
+			},
+		}
 	})
 
-	-- ------------------------------------------------------------------
-	-- Window Helper
-	-- ------------------------------------------------------------------
-
+	-- ==============================================================
+	-- ====================== WINDOW RESIZE =========================
+	-- ==============================================================
+	--
 	local function has_win(direction)
 		return vim.fn.winnr(direction) ~= vim.fn.winnr()
 	end
@@ -72,10 +74,6 @@ function M.setup()
 			vim.cmd("resize " .. (amount > 0 and "-" or "+") .. math.abs(amount))
 		end
 	end
-
-	-- ------------------------------------------------------------------
-	-- Window Resize Hydra
-	-- ------------------------------------------------------------------
 
 	Hydra({
 		name = "Window Management",
@@ -115,7 +113,10 @@ function M.setup()
 		},
 	})
 
-    local work = function() vim.wait(100) end
+	-- ==============================================================
+	-- ====================== DAP ===============================
+	-- ==============================================================
+	local work = function() vim.wait(100) end
 
 	Hydra({
 		name = "DAP Management",
@@ -140,12 +141,12 @@ function M.setup()
 		_u_: frame up 				 _d_: frame down
 		_q_: terminate               _e_: eval
 		_bl_: logpoint               _bc_: conditional breakpoint
-		_bh_: hit breakpoint         
+		_bh_: hit breakpoint
 		
 		]],
 		heads = {
 			{ "t",  require("dapui").toggle,          { silent = true } },
-			{ "c",  require("dap").continue,          { silent = true, exit_before = true} },
+			{ "c",  require("dap").continue,          { silent = true, exit_before = true } },
 			{ "o",  require("dap").step_out,          { silent = true } },
 			{ "i",  require("dap").step_into,         { silent = true } },
 			{ "n",  require("dap").step_over,         { silent = true } },
@@ -186,6 +187,105 @@ function M.setup()
 			end,
 				{ silent = true, exit_before = true } }
 
+		}
+	})
+
+
+
+	-- ==============================================================
+	-- ====================== HARPOON ===============================
+	-- ==============================================================
+	local harpoon = require("harpoon")
+	local close_harpoon_menu = false
+
+	Hydra({
+		name = "harpoon",
+		mode = "n",
+		body = "<leader>s",
+		config = {
+			invoke_on_body = true,
+			color = "blue",
+			silent = true,
+
+			on_enter = (function()
+				close_harpoon_menu = true
+				harpoon.ui:toggle_quick_menu(harpoon:list())
+			end),
+
+			on_exit = (function() if close_harpoon_menu then harpoon.ui:toggle_quick_menu(harpoon:list()) end end),
+			hint = {
+				position = "bottom",
+				float_opts = {
+					border = "rounded",
+				},
+			},
+		},
+
+		hint = [[
+  ^ ^  Bookmarks
+  ^
+  _a_: Add harpoonFile     _s_: open Number:
+  _e_: Edit List
+  ^
+]],
+
+		heads = {
+			{ "a", function() harpoon:list():add() end, },
+
+			-- makes it possible to edit the list by leaving the hydra whith open harpoon menu
+			-- that is nessecary, as hjkl are used for numblock like shortcuts
+			{ "e", function() close_harpoon_menu = false end,               { exit = true } },
+
+			-- function which opens the harpoon lists and an ui.input to open the given bufnr in case
+			--  we have more than 9 entries in the list
+			{ "s", function() require("config.plugins.harpoon").open() end, { exit_before = true } },
+			{ "m", function() harpoon:list():select(1) end,                 { exit_before = true } },
+			{ ",", function() harpoon:list():select(2) end,                 { exit_before = true } },
+			{ ".", function() harpoon:list():select(3) end,                 { exit_before = true } },
+			{ "j", function() harpoon:list():select(4) end,                 { exit_before = true } },
+			{ "k", function() harpoon:list():select(5) end,                 { exit_before = true } },
+			{ "l", function() harpoon:list():select(6) end,                 { exit_before = true } },
+			{ "u", function() harpoon:list():select(7) end,                 { exit_before = true } },
+			{ "i", function() harpoon:list():select(8) end,                 { exit_before = true } },
+			{ "o", function() harpoon:list():select(9) end,                 { exit_before = true } }
+
+
+		}
+	})
+
+	-- ==============================================================
+	-- ====================== Vimtex/Markdown ===============================
+	-- ==============================================================
+
+	Hydra({
+		name = "Vimtex/Markdown",
+		mode = "n",
+		body = "<leader>v",
+		config = {
+			invoke_on_body = true,
+			hint = {
+				position = "bottom",
+				float_opts = {
+					border = "rounded",
+				},
+			},
+		},
+
+		hint = [[
+  ^ ^  Vimtex/Markdown
+  ^
+  _c_: VimtexCompile     _r_: VimtexClean
+  _l_: VimtexLog         _m_: MarkdownPreview
+  _o_: VimtexCompileOutput
+  ^
+]],
+
+		heads = {
+			{ "c", "<cmd>VimtexCompile<cr>",        { exit = true, silent = true } },
+			{ "r", "<cmd>VimtexClean<cr>",          { exit = true, silent = true } },
+			{ "l", "<cmd>VimtexLog<cr>",            { exit = true, silent = true } },
+			{ "o", "<cmd>VimtexCompileOutput<cr>", { exit = true, silent = true } },
+			{ "m", "<cmd>MarkdownPreview<cr>",      { exit = true, silent = true } },
 		}
 	})
 end

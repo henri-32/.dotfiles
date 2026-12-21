@@ -1,5 +1,11 @@
 local M = {}
 
+ function M.unnamed_bookmark()
+	vim.cmd("BookmarksMark")
+	vim.wait (10)
+	vim.api.nvim_input("<CR>")
+end
+
 function M.setup()
 	local function setup_plugin()
 		require("bookmarks").setup({
@@ -9,8 +15,6 @@ function M.setup()
 		})
 	end
 
-	-- Native start packages source plugin/bookmarks.lua after init.lua. Defer
-	-- setup so that its global declarations cannot overwrite our config.
 	if vim.v.vim_did_enter == 1 then
 		setup_plugin()
 	else

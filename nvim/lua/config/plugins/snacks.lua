@@ -13,6 +13,7 @@ function M.setup()
 			timeout = 2000,
 			style = "minimal",
 		},
+
 	})
 end
 

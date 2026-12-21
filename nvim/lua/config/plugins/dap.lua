@@ -30,6 +30,15 @@ function M.setup()
 			program = "${workspaceFolder}/navigationMonitor/build-debug/navigationMonitor",
 			cwd = "${workspaceFolder}",
 		},
+
+		{
+			name = "Launch anki_converter",
+			type = "gdb",
+			request = "launch",
+			program = "${workspaceFolder}/anki_converter_debug",
+			cwd = "${workspaceFolder}",
+			args = "-f test.txt -d 'TEST'",
+		},
 		{
 			name = "Launch autopilotGateway",
 			type = "gdb",

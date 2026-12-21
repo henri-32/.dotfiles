@@ -11,5 +11,7 @@ alias weather='XyGrib'
 alias notices='/usr/bin/Logseq-linux-x64-0.10.15.AppImage'
 alias night='hyprsunset --temperature 3800'
 alias t='qalc'
+alias y='yazi'
 alias audio='pavucontrol'
 alias keys='sudo kanata -c projects/dotfiles/kanata/henris_base.kbd'
+
