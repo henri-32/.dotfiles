@@ -76,7 +76,6 @@ function M.setup()
         severity_sort = true,
     })
 
-   vim.keymap.set ("n", "g", vim.lsp.buf.definition)
    vim.keymap.set ("n", "<C-d>", vim.lsp.buf.definition)
 end
 

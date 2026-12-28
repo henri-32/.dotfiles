@@ -42,7 +42,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpolkitagent")
 
     hl.exec_cmd("firefox")
-    hl.exec_cmd("chat")
 end)
 
 

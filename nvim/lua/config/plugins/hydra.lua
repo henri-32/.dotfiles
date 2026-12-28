@@ -281,12 +281,58 @@ function M.setup()
 ]],
 
 		heads = {
-			{ "c", "<cmd>VimtexCompile<cr>",        { exit = true, silent = true } },
-			{ "r", "<cmd>VimtexClean<cr>",          { exit = true, silent = true } },
-			{ "l", "<cmd>VimtexLog<cr>",            { exit = true, silent = true } },
+			{ "c", "<cmd>VimtexCompile<cr>",       { exit = true, silent = true } },
+			{ "r", "<cmd>VimtexClean<cr>",         { exit = true, silent = true } },
+			{ "l", "<cmd>VimtexLog<cr>",           { exit = true, silent = true } },
 			{ "o", "<cmd>VimtexCompileOutput<cr>", { exit = true, silent = true } },
-			{ "m", "<cmd>MarkdownPreview<cr>",      { exit = true, silent = true } },
+			{ "m", "<cmd>MarkdownPreview<cr>",     { exit = true, silent = true } },
 		}
+	})
+
+
+	Hydra({
+		name = "LSP Navigation",
+
+		hint = [[
+ _d_  Definition          _i_  Implementation
+ _D_  Declaration         _t_  Type definition
+ _r_  References          _h_  Hover
+
+ _c_  Incoming calls      _C_  Outgoing calls
+
+ _s_ Signature help       _q_  Exit
+]],
+
+		config = {
+			color = "red",
+			invoke_on_body = true,
+			hint = {
+				type = "window",
+				position = "bottom",
+				float_opts = {
+					border = "rounded",
+				},
+			},
+		},
+
+		mode = "n",
+		body = "<leader>g",
+
+		heads = {
+			{ "d",     vim.lsp.buf.definition,      { exit = true } },
+			{ "D",     vim.lsp.buf.declaration,     { exit = true } },
+			{ "i",     vim.lsp.buf.implementation,  { exit = true } },
+			{ "t",     vim.lsp.buf.type_definition, { exit = true } },
+			{ "r",     vim.lsp.buf.references,      { exit = true } },
+			{ "h",     vim.lsp.buf.hover,           { exit = true } },
+			{ "s",     vim.lsp.buf.signature_help,  { exit = true } },
+
+			{ "c",     vim.lsp.buf.incoming_calls,  { exit = true } },
+			{ "C",     vim.lsp.buf.outgoing_calls,  { exit = true } },
+
+			{ "q",     nil,                         { exit = true } },
+			{ "<Esc>", nil,                         { exit = true, desc = false } },
+		},
 	})
 end
 

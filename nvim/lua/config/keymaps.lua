@@ -43,7 +43,6 @@ function M.setup()
 			})
 		end
 	end
-
 	vim.keymap.set("n", "<leader>cc", function()
 		if state.text_completion_enabled then
 			set_text_completion(false)
@@ -77,11 +76,7 @@ function M.setup()
 	end, { expr = true, desc = "Confirm completion or insert tab" })
 
 	-- ========= LSP: NAVIGATION =========
-	vim.keymap.set("n", "<leader>lf", vim.lsp.buf.signature_help)
-	vim.keymap.set("n", "L", vim.lsp.buf.definition)
-	vim.keymap.set("n", "<leader>ld", vim.lsp.buf.declaration)
 	vim.keymap.set("n", "K", vim.lsp.buf.hover)
-	vim.keymap.set("n", "<leader>lR", vim.lsp.buf.references)
 
 	-- ========= LSP: ACTIONS =========
 	vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename)
@@ -102,7 +97,7 @@ function M.setup()
 	end)
 
 	-- ========= DIAGNOSTICS =========
-	 vim.keymap.set("n", "<leader>le", vim.diagnostic.open_float)
+	vim.keymap.set("n", "<leader>le", vim.diagnostic.open_float)
 	-- vim.keymap.set("n", "<leader>do", vim.diagnostic.setloclist)
 	-- vim.keymap.set("n", "<leader>dd", vim.diagnostic.goto_prev)
 	-- vim.keymap.set("n", "<leader>DD", vim.diagnostic.goto_next)
@@ -139,15 +134,15 @@ function M.setup()
 	end)
 
 	-- ========= WINDOWS =========
-	vim.keymap.set("n", "<leader>h", "<C-w>h")
-	vim.keymap.set("n", "<leader>j", "<C-w>j")
-	vim.keymap.set("n", "<leader>k", "<C-w>k")
-	vim.keymap.set("n", "<leader>l", "<C-w>l")
-	vim.keymap.set("n", "<leader>wv", "<C-w>v")
-	vim.keymap.set("n", "<leader>ws", "<C-w>s")
-	vim.keymap.set("n", "<leader>ww", "<C-w>o")
-	vim.keymap.set("n", "<leader>x", "<C-w>c")
-	vim.keymap.set("n", "<leader>m", "<cmd>Maximize<CR>")
+	vim.keymap.set({"n", "v"}, "<leader>h", "<C-w>h")
+	vim.keymap.set({"n", "v"}, "<leader>j", "<C-w>j")
+	vim.keymap.set({"n", "v"}, "<leader>k", "<C-w>k")
+	vim.keymap.set({"n", "v"}, "<leader>l", "<C-w>l")
+	vim.keymap.set({"n", "v"}, "<leader>wv", "<C-w>v")
+	vim.keymap.set({"n", "v"}, "<leader>ws", "<C-w>s")
+	vim.keymap.set({"n", "v"}, "<leader>ww", "<C-w>o")
+	vim.keymap.set({"n", "v"}, "<leader>x", "<C-w>c")
+	vim.keymap.set({"n", "v"}, "<leader>m", "<cmd>Maximize<CR>")
 	vim.keymap.set("n", "<C-j>", "<C-d>")
 	vim.keymap.set("n", "<C-k>", "<C-u>")
 
@@ -181,9 +176,15 @@ function M.setup()
 		require("quicker").toggle({ loclist = true })
 	end)
 
-    -- ========= DAP =======================
-    vim.keymap.set({"n", "i", "t"}, "<C-i>", function() require("dap").step_into() vim.cmd("normal! zz") end)
-	vim.keymap.set({"n", "i", "t"}, "<C-n>", function() require("dap").step_over() vim.cmd("normal! zz") end)
+	-- ========= DAP =======================
+	vim.keymap.set({ "n", "i", "t" }, "<C-i>", function()
+		require("dap").step_into()
+		vim.cmd("normal! zz")
+	end)
+	vim.keymap.set({ "n", "i", "t" }, "<C-n>", function()
+		require("dap").step_over()
+		vim.cmd("normal! zz")
+	end)
 
 
 	-- ========= EDITOR NAVIGATION =========
@@ -221,7 +222,6 @@ function M.setup()
 	vim.keymap.set("n", "<leader>w", function()
 		vim.cmd("w")
 	end)
-
 end
 
 return M
