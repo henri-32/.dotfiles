@@ -96,6 +96,29 @@ hl.bind(
 
 
 ----------------
+-- LAUTSTÄRKE
+----------------
+
+hl.bind(
+    mod .. " + up",
+    hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+    { locked = true, repeating = true }
+)
+
+hl.bind(
+    mod .. " + down",
+    hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+    { locked = true, repeating = true }
+)
+
+hl.bind(
+    mod .. " + 0",
+    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+    { locked = true }
+)
+
+
+----------------
 -- MAUSTASTEN
 ----------------
 
